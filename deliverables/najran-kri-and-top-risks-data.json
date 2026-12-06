@@ -163,7 +163,13 @@
         true,
         false,
         true
-      ]
+      ],
+      "impact": "مرتفع جدا",
+      "likelihood": "غالبا",
+      "inherent": "حرج",
+      "adequacy": "مقبول",
+      "priority": "اولويه 4",
+      "controls_type": "تصحيحي"
     },
     {
       "risk_id": "CL(NJ)CEO.R5",
@@ -328,7 +334,13 @@
         true,
         false,
         true
-      ]
+      ],
+      "impact": "مرتفع جدا",
+      "likelihood": "غالبا",
+      "inherent": "حرج",
+      "adequacy": "مقبول",
+      "priority": "أولوية 4",
+      "controls_type": "تصحيحي"
     },
     {
       "risk_id": "CL(NJ)GRC.R1",
@@ -469,7 +481,13 @@
         false,
         false,
         true
-      ]
+      ],
+      "impact": "مرتفع جدا",
+      "likelihood": "محتمل",
+      "inherent": "عالي",
+      "adequacy": "محايد",
+      "priority": "أولوية 7",
+      "controls_type": "تصحيحي"
     },
     {
       "risk_id": "CL(NJ)GRC.R2",
@@ -634,7 +652,13 @@
         false,
         false,
         true
-      ]
+      ],
+      "impact": "مرتفع جدا",
+      "likelihood": "غالبا",
+      "inherent": "حرج",
+      "adequacy": "محايد",
+      "priority": "أولوية 3",
+      "controls_type": "تصحيحي"
     },
     {
       "risk_id": "CL(NJ)GRC.R3",
@@ -823,7 +847,13 @@
         false,
         false,
         true
-      ]
+      ],
+      "impact": "مرتفع جدا",
+      "likelihood": "محتمل",
+      "inherent": "عالي",
+      "adequacy": "محايد",
+      "priority": "اولوية7",
+      "controls_type": "توجيهي"
     },
     {
       "risk_id": "CL(NJ)CCM.R2",
@@ -904,7 +934,13 @@
         false,
         false,
         true
-      ]
+      ],
+      "impact": "مرتفع جدا",
+      "likelihood": "شبة مؤكد",
+      "inherent": "حرج",
+      "adequacy": "محايد",
+      "priority": "أولوية 3",
+      "controls_type": "تصحيحي"
     },
     {
       "risk_id": "CL(NJ)HS.R52",
@@ -1165,7 +1201,13 @@
         true,
         false,
         true
-      ]
+      ],
+      "impact": "متوسط",
+      "likelihood": "غالبا",
+      "inherent": "عالي",
+      "adequacy": "محايد",
+      "priority": "أولوية 7",
+      "controls_type": "تصحيحي"
     },
     {
       "risk_id": "CL(NJ)QP.R7",
@@ -1330,7 +1372,13 @@
         true,
         false,
         false
-      ]
+      ],
+      "impact": "مرتفع",
+      "likelihood": "محتمل",
+      "inherent": "عالي",
+      "adequacy": "محايد",
+      "priority": "أولوية 7",
+      "controls_type": "وقائي"
     },
     {
       "risk_id": "CL(NJ)QP.R10",
@@ -1471,7 +1519,13 @@
         true,
         false,
         false
-      ]
+      ],
+      "impact": "متوسط",
+      "likelihood": "غالبا",
+      "inherent": "عالي",
+      "adequacy": "محايد",
+      "priority": "أولوية 7",
+      "controls_type": "توجيهي"
     },
     {
       "risk_id": "CL(NJ)QP.R13",
@@ -1636,7 +1690,13 @@
         true,
         false,
         false
-      ]
+      ],
+      "impact": "مرتفع",
+      "likelihood": "محتمل",
+      "inherent": "عالي",
+      "adequacy": "غير مقبول",
+      "priority": "أولوية 6",
+      "controls_type": "توجيهي"
     },
     {
       "risk_id": "CL(NJ)QP.R15",
@@ -1801,7 +1861,13 @@
         true,
         false,
         false
-      ]
+      ],
+      "impact": "متوسط",
+      "likelihood": "غالبا",
+      "inherent": "عالي",
+      "adequacy": "غير مقبول",
+      "priority": "أولوية 6",
+      "controls_type": "كشفي"
     },
     {
       "risk_id": "CL(NJ)QP.R16",
@@ -1966,7 +2032,13 @@
         true,
         false,
         false
-      ]
+      ],
+      "impact": "مرتفع",
+      "likelihood": "محتمل",
+      "inherent": "عالي",
+      "adequacy": "محايد",
+      "priority": "اولويه7",
+      "controls_type": "وقائي"
     },
     {
       "risk_id": "CL(NJ)HR.R3",
@@ -2155,7 +2227,13 @@
         false,
         true,
         true
-      ]
+      ],
+      "impact": "مرتفع جدا",
+      "likelihood": "شبه مؤكد",
+      "inherent": "حرج",
+      "adequacy": "محايد",
+      "priority": "أولوية 3",
+      "controls_type": "توجيهي"
     }
   ],
   "catalog": [
@@ -3552,5 +3630,13 @@
     "المالية",
     "المخاطر الناشئة",
     "رأس المال البشري"
-  ]
+  ],
+  "risk_level_distribution": {
+    "مستوى 1": 2,
+    "مستوى 2": 11,
+    "مستوى 3": 31,
+    "مستوى 4": 71,
+    "مستوى 5": 57
+  },
+  "total_risks": 172
 }

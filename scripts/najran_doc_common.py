@@ -33,6 +33,7 @@ FONT = "Janna LT"
 ASSETS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                       "packages", "server", "public", "assets")
 LOGO = os.path.join(ASSETS, "logo.png")
+LOGO_WHITE = os.path.join(ASSETS, "logo-white.png")
 
 
 def _shd(el, hexfill):
@@ -208,8 +209,15 @@ def cover(doc, title, subtitle, req_code, meta=None):
     t = doc.add_table(rows=1, cols=1); t.alignment = WD_TABLE_ALIGNMENT.CENTER
     cell = t.rows[0].cells[0]; _set_cell_bg(cell, NAVYHEX)
     cell.width = Inches(6.9)
-    p = cell.paragraphs[0]; p.alignment = WD_ALIGN_PARAGRAPH.CENTER; _rtl_par(p)
-    p.paragraph_format.space_before = Pt(10); p.paragraph_format.space_after = Pt(4)
+    # white logo centered on the navy band
+    plogo = cell.paragraphs[0]; plogo.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    plogo.paragraph_format.space_before = Pt(10); plogo.paragraph_format.space_after = Pt(2)
+    try:
+        plogo.add_run().add_picture(LOGO_WHITE, height=Cm(1.15))
+    except Exception:
+        pass
+    p = cell.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; _rtl_par(p)
+    p.paragraph_format.space_before = Pt(2); p.paragraph_format.space_after = Pt(4)
     r = p.add_run(title); _style_run(r, 20, WHITE, True)
     p2 = cell.add_paragraph(); p2.alignment = WD_ALIGN_PARAGRAPH.CENTER; _rtl_par(p2)
     p2.paragraph_format.space_after = Pt(10)
