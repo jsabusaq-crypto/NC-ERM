@@ -123,30 +123,36 @@ for t in top:
             sel.append(k)
     t["kris"] = sel[:3]
 
-# ---- Official strategic objectives (from register sheet "المعايير") ----
+# ---- Official strategic objectives (from the approved Najran Health Cluster
+#      strategy: 5 objectives, 15 initiatives, 78 projects over 5 years) ----
+#   0 الصحة السكانية        Population health
+#   1 الوصول إلى الرعاية     Access to care
+#   2 الرعاية القائمة على القيمة  Value based care
+#   3 المواهب والبحث         Talent and research
+#   4 التحوّل المؤسسي        Corporatization
 OBJECTIVES = [
-    "الإدارة الاستباقية لصحة السكان",
-    "نموذج رعاية مبتكر مرتكز على المريض",
-    "تطوير قوة عاملة ماهرة",
-    "نشر منظومة رقمية متقدمة",
-    "تحقيق هياكل تشغيلية ورأسمالية مستدامة",
-    "منظومة صحية فعّالة بحوكمة رشيدة",
+    "الصحة السكانية",
+    "الوصول إلى الرعاية",
+    "الرعاية القائمة على القيمة",
+    "المواهب والبحث",
+    "التحوّل المؤسسي",
 ]
 # domain -> indices (0-based) of the strategic objectives the risk primarily serves.
-# Analytical mapping by category; to be confirmed by each risk owner.
+# Analytical mapping by category against the official 5 objectives; to be
+# confirmed by each risk owner.
 OBJ_MAP = {
-    "السريرية": [0, 1, 5],
-    "الاستراتيجية": [4, 5],
-    "المعلومات والبيانات": [3, 5],
-    "الحوكمة": [5],
-    "القانونية والالتزام": [5],
-    "جاهزية انتقال التجمعات": [4, 5],
-    "التقنية": [3, 5],
-    "إدارة اصحاب المصلحة": [0, 5],
-    "راس المال البشري": [2, 5],
+    "السريرية": [0, 1, 2],          # clinical → population health, access, value-based care
+    "الاستراتيجية": [0, 4],          # strategic → population health + corporatization
+    "المعلومات والبيانات": [2, 4],   # data/digitization → value-based care + corporatization
+    "الحوكمة": [4],                  # governance → corporatization
+    "القانونية والالتزام": [4],       # legal/compliance → corporatization
+    "جاهزية انتقال التجمعات": [4],    # cluster transition readiness → corporatization
+    "التقنية": [2, 4],               # IT/digitization → value-based care + corporatization
+    "إدارة اصحاب المصلحة": [1, 2],   # stakeholder mgmt → access + value-based care
+    "راس المال البشري": [3, 4],      # human capital → talent & research + corporatization
 }
-# innovation/IP risk (CEO.R3) also serves the innovative-care model objective
-RISK_OBJ_OVERRIDE = {"CL(NJ)CEO.R3": [1, 4, 5]}
+# innovation/IP risk (CEO.R3) serves value-based care + corporatization
+RISK_OBJ_OVERRIDE = {"CL(NJ)CEO.R3": [2, 4]}
 for t in top:
     idx = RISK_OBJ_OVERRIDE.get(t["risk_id"], OBJ_MAP.get(t["category"], [5]))
     t["objective_flags"] = [i in idx for i in range(len(OBJECTIVES))]
