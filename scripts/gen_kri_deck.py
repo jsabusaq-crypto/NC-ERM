@@ -64,7 +64,7 @@ def legend(s):
         x += 1.75
 
 
-def risk_slide(prs, logo, idx, total, t):
+def risk_slide(prs, logo, idx, total, t, objectives):
     s = prs.slides.add_slide(prs.slide_layouts[6])
     set_bg(s, WHITE)
     # ── title band
@@ -100,10 +100,20 @@ def risk_slide(prs, logo, idx, total, t):
     box_text(s, 9.75, oy, 3.2, 0.5,
              f"مالك الخطر: {t['owner'] or '—'}", 11, TEXT, bg=TILE,
              align=PP_ALIGN.RIGHT)
-    obj = t["objectives"] or "—"
-    box_text(s, 0.4, oy, 9.25, 0.5,
-             f"الأهداف الاستراتيجية المرتبطة: {obj}", 10.5, TEXT, bg=TILE,
-             align=PP_ALIGN.RIGHT)
+    # strategic-objective pills (highlight the ones this risk serves)
+    box_text(s, 8.15, oy, 1.5, 0.5, "الأهداف الاستراتيجية", 10, NAVY, bg=HEADERBG,
+             bold=True, align=PP_ALIGN.CENTER)
+    objs = objectives
+    flags = t.get("objective_flags", [False] * len(objs))
+    n_obj = max(len(objs), 1)
+    pill_w = (8.05 - 0.4) / n_obj
+    px = 8.05 - pill_w
+    for i, name in enumerate(objs):
+        on = flags[i] if i < len(flags) else False
+        box_text(s, px, oy, pill_w - 0.05, 0.5, name, 7.8,
+                 WHITE if on else MUTED, bg=PRIMARY if on else TILE,
+                 bold=on, align=PP_ALIGN.CENTER)
+        px -= pill_w
 
     # ── KRI table
     kris = t["kris"]
@@ -177,8 +187,9 @@ def main():
     prs.slide_width = Inches(W); prs.slide_height = Inches(H)
     cover(prs, a.logo, a.quarter)
     risks = d["top_risks"]
+    objectives = d.get("objectives", [])
     for i, t in enumerate(risks, start=1):
-        risk_slide(prs, a.logo, i, len(risks), t)
+        risk_slide(prs, a.logo, i, len(risks), t, objectives)
     prs.save(a.out)
     print("wrote", a.out, "— slides:", len(prs.slides._sldIdLst))
 

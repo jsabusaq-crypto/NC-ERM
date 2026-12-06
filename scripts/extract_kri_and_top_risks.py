@@ -123,7 +123,35 @@ for t in top:
             sel.append(k)
     t["kris"] = sel[:3]
 
-out = {"top_risks": top, "catalog": cat,
+# ---- Official strategic objectives (from register sheet "المعايير") ----
+OBJECTIVES = [
+    "الإدارة الاستباقية لصحة السكان",
+    "نموذج رعاية مبتكر مرتكز على المريض",
+    "تطوير قوة عاملة ماهرة",
+    "نشر منظومة رقمية متقدمة",
+    "تحقيق هياكل تشغيلية ورأسمالية مستدامة",
+    "منظومة صحية فعّالة بحوكمة رشيدة",
+]
+# domain -> indices (0-based) of the strategic objectives the risk primarily serves.
+# Analytical mapping by category; to be confirmed by each risk owner.
+OBJ_MAP = {
+    "السريرية": [0, 1, 5],
+    "الاستراتيجية": [4, 5],
+    "المعلومات والبيانات": [3, 5],
+    "الحوكمة": [5],
+    "القانونية والالتزام": [5],
+    "جاهزية انتقال التجمعات": [4, 5],
+    "التقنية": [3, 5],
+    "إدارة اصحاب المصلحة": [0, 5],
+    "راس المال البشري": [2, 5],
+}
+# innovation/IP risk (CEO.R3) also serves the innovative-care model objective
+RISK_OBJ_OVERRIDE = {"CL(NJ)CEO.R3": [1, 4, 5]}
+for t in top:
+    idx = RISK_OBJ_OVERRIDE.get(t["risk_id"], OBJ_MAP.get(t["category"], [5]))
+    t["objective_flags"] = [i in idx for i in range(len(OBJECTIVES))]
+
+out = {"top_risks": top, "catalog": cat, "objectives": OBJECTIVES,
        "domains": sorted(set(k["domain"] for k in cat))}
 with open(OUT, "w", encoding="utf-8") as f:
     json.dump(out, f, ensure_ascii=False, indent=2)

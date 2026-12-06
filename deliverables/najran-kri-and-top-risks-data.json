@@ -156,6 +156,14 @@
           "escalate": "تصعيد: دون 70% من المستهدف",
           "_score": 1
         }
+      ],
+      "objective_flags": [
+        false,
+        true,
+        false,
+        false,
+        true,
+        true
       ]
     },
     {
@@ -314,6 +322,14 @@
           "escalate": "تصعيد: تجاوز واضح ومستمر لأكثر من ربعين متتاليين",
           "_score": 0
         }
+      ],
+      "objective_flags": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true
       ]
     },
     {
@@ -448,6 +464,14 @@
           "escalate": "تصعيد: دون 70% من المستهدف",
           "_score": 2
         }
+      ],
+      "objective_flags": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
       ]
     },
     {
@@ -606,6 +630,14 @@
           "escalate": "تصعيد: دون 70% من المستهدف",
           "_score": 1
         }
+      ],
+      "objective_flags": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
       ]
     },
     {
@@ -788,6 +820,14 @@
           "escalate": "تصعيد: دون 70% من المستهدف",
           "_score": 1
         }
+      ],
+      "objective_flags": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
       ]
     },
     {
@@ -862,6 +902,14 @@
           "escalate": "تصعيد: تجاوز واضح ومستمر لأكثر من ربعين متتاليين",
           "_score": 2
         }
+      ],
+      "objective_flags": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
       ]
     },
     {
@@ -1116,6 +1164,14 @@
           "escalate": "تصعيد: تجاوز واضح ومستمر لأكثر من ربعين متتاليين",
           "_score": 0
         }
+      ],
+      "objective_flags": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true
       ]
     },
     {
@@ -1274,6 +1330,14 @@
           "escalate": "تصعيد: تجاوز واضح ومستمر لأكثر من ربعين متتاليين",
           "_score": 0
         }
+      ],
+      "objective_flags": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true
       ]
     },
     {
@@ -1408,6 +1472,14 @@
           "escalate": "تصعيد: انحراف جوهري ومستمر",
           "_score": 2
         }
+      ],
+      "objective_flags": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
       ]
     },
     {
@@ -1566,6 +1638,14 @@
           "escalate": "تصعيد: دون 70% من المستهدف",
           "_score": 0
         }
+      ],
+      "objective_flags": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true
       ]
     },
     {
@@ -1724,6 +1804,14 @@
           "escalate": "تصعيد: ارتفاع حاد أو متكرر للمعدل",
           "_score": 1
         }
+      ],
+      "objective_flags": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true
       ]
     },
     {
@@ -1882,6 +1970,14 @@
           "escalate": "تصعيد: دون 70% من المستهدف",
           "_score": 0
         }
+      ],
+      "objective_flags": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true
       ]
     },
     {
@@ -2064,6 +2160,14 @@
           "escalate": "تصعيد: دون 70% من المستهدف",
           "_score": 0
         }
+      ],
+      "objective_flags": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
       ]
     }
   ],
@@ -3438,6 +3542,14 @@
       "warn": "تنبيه: دون 85% من المستهدف",
       "escalate": "تصعيد: دون 70% من المستهدف"
     }
+  ],
+  "objectives": [
+    "الإدارة الاستباقية لصحة السكان",
+    "نموذج رعاية مبتكر مرتكز على المريض",
+    "تطوير قوة عاملة ماهرة",
+    "نشر منظومة رقمية متقدمة",
+    "تحقيق هياكل تشغيلية ورأسمالية مستدامة",
+    "منظومة صحية فعّالة بحوكمة رشيدة"
   ],
   "domains": [
     "إدارة أصحاب المصلحة",
