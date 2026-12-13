@@ -157,9 +157,10 @@
    "objective_flags": [
     false,
     false,
-    true,
     false,
-    true
+    true,
+    true,
+    false
    ],
    "impact": "مرتفع جدا",
    "likelihood": "غالبا",
@@ -327,6 +328,7 @@
     false,
     true,
     false,
+    false,
     true
    ],
    "impact": "مرتفع جدا",
@@ -467,6 +469,7 @@
     }
    ],
    "objective_flags": [
+    false,
     false,
     false,
     false,
@@ -668,8 +671,9 @@
     }
    ],
    "objective_flags": [
-    true,
     false,
+    false,
+    true,
     false,
     false,
     true
@@ -864,6 +868,7 @@
     false,
     false,
     false,
+    false,
     true
    ],
    "impact": "مرتفع جدا",
@@ -958,6 +963,7 @@
    "objective_flags": [
     false,
     false,
+    true,
     false,
     false,
     true
@@ -1221,10 +1227,11 @@
    ],
    "objective_flags": [
     false,
+    true,
     false,
     true,
     false,
-    true
+    false
    ],
    "impact": "متوسط",
    "likelihood": "غالبا",
@@ -1390,7 +1397,8 @@
    "objective_flags": [
     true,
     true,
-    true,
+    false,
+    false,
     false,
     false
    ],
@@ -1533,10 +1541,11 @@
    ],
    "objective_flags": [
     false,
-    true,
-    true,
     false,
-    false
+    false,
+    false,
+    true,
+    true
    ],
    "impact": "متوسط",
    "likelihood": "غالبا",
@@ -1702,7 +1711,8 @@
    "objective_flags": [
     true,
     true,
-    true,
+    false,
+    false,
     false,
     false
    ],
@@ -1870,7 +1880,8 @@
    "objective_flags": [
     true,
     true,
-    true,
+    false,
+    false,
     false,
     false
    ],
@@ -2049,7 +2060,8 @@
    "objective_flags": [
     true,
     true,
-    true,
+    false,
+    false,
     false,
     false
    ],
@@ -2252,9 +2264,10 @@
    "objective_flags": [
     false,
     false,
-    false,
     true,
-    true
+    false,
+    false,
+    false
    ],
    "impact": "مرتفع جدا",
    "likelihood": "شبه مؤكد",
@@ -3676,11 +3689,12 @@
   }
  ],
  "objectives": [
-  "الصحة السكانية",
-  "الوصول إلى الرعاية",
-  "الرعاية القائمة على القيمة",
-  "المواهب والبحث",
-  "التحوّل المؤسسي"
+  "صحة السكان",
+  "الرعاية ومراكز التميّز",
+  "كوادر ممكّنة",
+  "منظومة رقمية",
+  "استدامة تشغيلية ومالية",
+  "حوكمة وإدارة المخاطر"
  ],
  "domains": [
   "إدارة أصحاب المصلحة",
@@ -3705,5 +3719,13 @@
   "مستوى 4": 71,
   "مستوى 5": 57
  },
- "total_risks": 172
+ "total_risks": 172,
+ "objectives_full": [
+  "الإدارة الاستباقية لصحة السكان عبر الإشراك والتعاون مع أصحاب المصلحة",
+  "نموذج رعاية محوره الإنسان ومبتكر مع مراكز تميّز عالمية",
+  "تطوير كوادر ماهرة ومُمكَّنة في بيئة عمل جاذبة",
+  "نشر منظومة رقمية متقدمة لإدارة المعلومات والتحليلات",
+  "تحقيق هياكل تشغيلية ورأسمالية مستدامة",
+  "بناء منظومة فاعلة عبر الحوكمة وإدارة المخاطر"
+ ]
 }
