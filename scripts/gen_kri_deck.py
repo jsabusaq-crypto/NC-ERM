@@ -42,6 +42,26 @@ def _white_logo(slide, logo, x, y, h):
     slide.shapes.add_picture(lw, Inches(x), Inches(y), height=Inches(h))
 
 
+import re
+
+# Target-setting note shown in the "الملاحظات" column (as in the official HHC template)
+KRI_NOTE = "يتم تحديد المستهدف وحدّ المؤشر من قبل الإدارة المختصة"
+
+
+def required_data(method):
+    """Derive the 'البيانات المطلوبة' (required data inputs) from the formula,
+    mirroring the official template's data-source column."""
+    m = (method or "").replace("× 100%", "").replace("×100%", "").replace("x 100%", "")
+    m = m.replace("×١٠٠٪", "").strip(" =")
+    parts = [p.strip(" =%٪").strip() for p in re.split(r"[÷×]", m)]
+    parts = [p for p in parts if p]
+    if len(parts) >= 2:
+        return "؛ ".join(parts[:3])
+    if "من " in m:
+        return m.split("من ", 1)[1].strip()
+    return m or "—"
+
+
 def cover(prs, logo, quarter):
     s = prs.slides.add_slide(prs.slide_layouts[6])
     set_bg(s, PRIMARY)
@@ -122,56 +142,70 @@ def risk_slide(prs, logo, idx, total, t, objectives):
     px = 8.05 - pill_w
     for i, name in enumerate(objs):
         on = flags[i] if i < len(flags) else False
-        box_text(s, px, oy, pill_w - 0.05, 0.5, name, 7.8,
+        box_text(s, px, oy, pill_w - 0.05, 0.5, name, 7,
                  WHITE if on else MUTED, bg=PRIMARY if on else TILE,
                  bold=on, align=PP_ALIGN.CENTER)
         px -= pill_w
 
-    # ── KRI table
+    # ── KRI table (aligned to the official HHC 7.9.5 template structure)
     kris = t["kris"]
     n = len(kris)
     ty = oy + 0.68
-    headers = ["#", "العنوان (المجال الفرعي)", "وصف المؤشر",
-               "طريقة القياس / المعادلة", "الدورية", "حدّ التنبيه",
-               "حدّ التصعيد", "النتيجة", "الحالة"]
-    # logical widths rightmost-first
-    logical_w = [0.42, 1.75, 3.15, 2.55, 0.92, 1.35, 1.35, 0.7, 0.86]
+    # logical columns, rightmost first:
+    # 0 #  1 العنوان  2 وصف المؤشر  3 معادلة المؤشر  4 البيانات المطلوبة
+    # 5 أخضر  6 أصفر  7 أحمر  (حدّ المؤشر — three colour bands)
+    # 8 النتيجة  9 الحالة  10 الملاحظات
+    headers = ["#", "العنوان", "وصف المؤشر", "معادلة المؤشر",
+               "البيانات المطلوبة", "", "", "",
+               "النتيجة", "الحالة", "الملاحظات"]
+    logical_w = [0.33, 1.05, 1.95, 1.72, 1.72, 0.9, 0.9, 0.9, 0.5, 0.78, 1.45]
     ncols = len(headers)
     rows = n + 1
-    th = 0.55 + n * 0.92
-    th = min(th, 4.55)
+    th = 0.55 + n * 0.95
+    th = min(th, 4.6)
     gfx, tbl = table_rtl(s, 0.4, ty, 12.55, th, rows, ncols)
     set_col_widths(tbl, list(reversed(logical_w)))
     set_row_height(tbl, 0, 0.5)
     # header
     for lg, head in enumerate(headers):
+        if lg in (5, 6, 7):      # colour-band cells are merged separately below
+            continue
         c = tbl.cell(0, rtl_col(ncols, lg))
-        set_cell(c, head, 10.5, WHITE, NAVY, bold=True, align=PP_ALIGN.CENTER)
+        set_cell(c, head, 9, WHITE, NAVY, bold=True, align=PP_ALIGN.CENTER)
+    # merge the three colour-band header cells into one "حدّ المؤشر"
+    pa, pb = rtl_col(ncols, 7), rtl_col(ncols, 5)   # physical cols of أحمر..أخضر
+    lo, hi = min(pa, pb), max(pa, pb)
+    tbl.cell(0, lo).merge(tbl.cell(0, hi))
+    set_cell(tbl.cell(0, lo), "حدّ المؤشر", 9, WHITE, NAVY, bold=True,
+             align=PP_ALIGN.CENTER)
     # rows
+    band_bg = {5: L4, 6: L3, 7: L1}          # أخضر / أصفر / أحمر
+    band_fg = {5: TEXT, 6: TEXT, 7: WHITE}
     for i, k in enumerate(kris, start=1):
         set_row_height(tbl, i, (th - 0.5) / max(n, 1))
-        vals = [
-            str(i),
-            f"{k['sub']}",
-            k["desc"],
-            k["method"],
-            k["freq"],
-            clean_thr(k["warn"]),
-            clean_thr(k["escalate"]),
-            "—",
-            "غير مُفعّل",
-        ]
+        vals = {
+            0: str(i),
+            1: k["sub"],
+            2: k["desc"],
+            3: k["method"],
+            4: required_data(k["method"]),
+            5: "ضمن الحدّ المعتمد",
+            6: clean_thr(k["warn"]),
+            7: clean_thr(k["escalate"]),
+            8: "—",
+            9: "غير مُفعّل",
+            10: KRI_NOTE,
+        }
         rowbg = WHITE if i % 2 else TILE
-        for lg, v in enumerate(vals):
+        for lg, v in vals.items():
             c = tbl.cell(i, rtl_col(ncols, lg))
-            align = PP_ALIGN.CENTER if lg in (0, 4, 5, 6, 7, 8) else PP_ALIGN.RIGHT
-            sz = 9.5 if lg in (2, 3) else 10
-            if lg == 8:  # الحالة — actual status (grey = not-yet-activated)
-                set_cell(c, v, 9.5, TEXT, GREY, bold=True, align=PP_ALIGN.CENTER)
+            align = PP_ALIGN.RIGHT if lg in (2, 3, 4, 10) else PP_ALIGN.CENTER
+            sz = 8 if lg in (2, 3, 4, 10) else 8.5
+            if lg == 9:  # الحالة — actual status (grey = not-yet-activated)
+                set_cell(c, v, 8.5, TEXT, GREY, bold=True, align=PP_ALIGN.CENTER)
+            elif lg in band_bg:  # حدّ المؤشر colour bands (a scale, not a breach)
+                set_cell(c, v, 7.5, band_fg[lg], band_bg[lg], align=PP_ALIGN.CENTER)
             else:
-                # Threshold columns (حد التنبيه / حد التصعيد) are DEFINITIONS, not
-                # a current breach — keep them neutral so no indicator looks
-                # exceeded unless an actual reading triggers escalation.
                 set_cell(c, v, sz, TEXT, rowbg, align=align)
 
     legend(s)
