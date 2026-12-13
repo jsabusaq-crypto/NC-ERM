@@ -22,6 +22,8 @@ import najran_doc_common as N
 
 GREEN = "2E8B57"
 RED = "E5484D"
+CHART_IMG = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                         "deliverables", "assets", "nursing-chart.png")
 NAVY_HEX = "0B2A45"
 BRAND_HEX = "0096DD"
 RIGHT = WD_TABLE_ALIGNMENT.RIGHT
@@ -299,14 +301,15 @@ def main():
     N.h1(doc, "الرسومات البيانية — نتائج معالجة تسرّب الكادر التمريضي", "3")
     N.para(doc, "المؤشرات الرقمية للخطر CL(NJ)HS.R51 (رأس المال البشري) قبل وبعد "
                 "تطبيق إجراءات المعالجة:", 9.5, N.MUTED)
-    kpi_tiles(doc, [("207", "حالات عدم التجديد في 2025", RED),
-                    ("97", "بعد المعالجة", BRAND_HEX),
-                    ("53.1%", "نسبة التحسّن (انخفاض)", GREEN)])
-    N.h2(doc, "مقارنة حالات عدم تجديد العقود (قبل/بعد)")
-    bar_chart(doc, [("عدم التجديد 2025", 207, RED),
-                    ("بعد المعالجة", 97, GREEN)], maxval=207)
-    N.para(doc, "المصدر: بيانات إدارة التمريض 2025 — بعد تطبيق إجراءات تحسين بيئة "
-                "العمل والمرونة الوظيفية وإعادة التوزيع.", 8.5, N.MUTED)
+    if os.path.exists(CHART_IMG):
+        pic = doc.add_paragraph(); pic.alignment = AL.CENTER
+        pic.add_run().add_picture(CHART_IMG, width=Inches(6.7))
+    else:                                   # fallback to native visuals
+        kpi_tiles(doc, [("207", "حالات عدم التجديد في 2025", RED),
+                        ("97", "بعد المعالجة", BRAND_HEX),
+                        ("53.1%", "نسبة التحسّن (انخفاض)", GREEN)])
+        bar_chart(doc, [("عدم التجديد 2025", 207, RED),
+                        ("بعد المعالجة", 97, GREEN)], maxval=207)
 
     N.h1(doc, "مؤشرات قياس الخطر (KRIs)", "4")
     N.para(doc, "ربط كل خطر — برمزه في السجل — بمؤشر الإنذار المبكر المعتمد له من "
