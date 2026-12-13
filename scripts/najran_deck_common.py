@@ -80,6 +80,12 @@ def txt(tf, text, size, color, bold=False, align=PP_ALIGN.RIGHT, font=FONT,
         r = p.add_run(); r.text = line
         r.font.size = Pt(size); r.font.bold = bold
         r.font.color.rgb = color; r.font.name = font
+        # Apply the font to the complex-script slot too so Arabic renders in Janna
+        rPr = r._r.get_or_add_rPr()
+        cs = rPr.find(qn('a:cs'))
+        if cs is None:
+            cs = rPr.makeelement(qn('a:cs'), {}); rPr.append(cs)
+        cs.set('typeface', font)
     return tf
 
 

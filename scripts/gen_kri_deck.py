@@ -32,6 +32,16 @@ def clean_thr(s):
     return (s or "—").replace("تنبيه:", "").replace("تصعيد:", "").strip() or "—"
 
 
+def _white_logo(slide, logo, x, y, h):
+    """Place the white Najran logo at (x, y) with height h inches."""
+    from PIL import Image
+    lw = os.path.join(os.path.dirname(logo), "logo-white.png")
+    if not os.path.exists(lw):
+        lw = logo
+    iw, ih = Image.open(lw).size
+    slide.shapes.add_picture(lw, Inches(x), Inches(y), height=Inches(h))
+
+
 def cover(prs, logo, quarter):
     s = prs.slides.add_slide(prs.slide_layouts[6])
     set_bg(s, PRIMARY)
@@ -48,7 +58,7 @@ def cover(prs, logo, quarter):
              15, WHITE, align=PP_ALIGN.CENTER)
     add_text(s, 1.0, 5.9, 11.3, 0.5, quarter, 16, WHITE, bold=True,
              align=PP_ALIGN.CENTER)
-    add_logo(s, logo, prs, right=False)
+    _white_logo(s, logo, 0.45, 0.4, 0.62)
 
 
 def legend(s):
@@ -70,9 +80,11 @@ def risk_slide(prs, logo, idx, total, t, objectives):
     # ── title band
     add_box(s, 0, 0, W, 0.92, NAVY)
     add_box(s, 0, 0.92, W, 0.06, PRIMARY)
-    add_text(s, 0.4, 0.12, 9.7, 0.7,
+    # white logo at top-left on the navy band
+    _white_logo(s, logo, 0.4, 0.2, 0.52)
+    add_text(s, 1.95, 0.12, 8.1, 0.7,
              f"مؤشرات المخاطر الرئيسية (KRIs) لمراقبة أهم المخاطر  |  {t['category']}",
-             19, WHITE, bold=True, align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE)
+             18, WHITE, bold=True, align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE)
     box_text(s, 11.9, 0.22, 1.05, 0.5, f"{idx}/{total}", 16, WHITE, bg=PRIMARY,
              bold=True, round_=True)
 
@@ -154,17 +166,15 @@ def risk_slide(prs, logo, idx, total, t, objectives):
             c = tbl.cell(i, rtl_col(ncols, lg))
             align = PP_ALIGN.CENTER if lg in (0, 4, 5, 6, 7, 8) else PP_ALIGN.RIGHT
             sz = 9.5 if lg in (2, 3) else 10
-            if lg == 8:  # الحالة
+            if lg == 8:  # الحالة — actual status (grey = not-yet-activated)
                 set_cell(c, v, 9.5, TEXT, GREY, bold=True, align=PP_ALIGN.CENTER)
-            elif lg == 5:
-                set_cell(c, v, 9, TEXT, RGB_warn(), align=PP_ALIGN.CENTER)
-            elif lg == 6:
-                set_cell(c, v, 9, WHITE, L1, align=PP_ALIGN.CENTER)
             else:
+                # Threshold columns (حد التنبيه / حد التصعيد) are DEFINITIONS, not
+                # a current breach — keep them neutral so no indicator looks
+                # exceeded unless an actual reading triggers escalation.
                 set_cell(c, v, sz, TEXT, rowbg, align=align)
 
     legend(s)
-    add_logo(s, logo, prs, right=False, h=0.34)
     # source note
     add_text(s, 0.4, 6.62, 9.0, 0.3,
              "المصدر: دليل مؤشرات الخطر الرئيسية المعتمد للتجمّع · سجل المخاطر — الربع الحالي",
